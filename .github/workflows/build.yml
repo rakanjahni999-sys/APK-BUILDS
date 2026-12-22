@@ -2,7 +2,8 @@ name: Build Phone and TV APKs
 
 on:
   push:
-    branches: [ main, master ]
+        branches: [ main, master, 'zip2apk/**' ]
+
   workflow_dispatch:
 
 jobs:
