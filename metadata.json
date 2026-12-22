@@ -1,0 +1,6 @@
+{
+  "name": "Zip2APK Builder",
+  "description": "تحويل ملفات ZIP لمشاريع Android أو تطبيقات الويب HTML/CSS/JS إلى APK جاهز للتثبيت عبر GitHub Actions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

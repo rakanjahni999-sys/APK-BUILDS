@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Zip2APK Builder</string>
+    <string name="app_subtitle">تحويل ZIP إلى APK عبر السحابة</string>
+
+    <!-- Status Badges -->
+    <string name="repo_not_configured">إعداد GitHub مطلوب</string>
+    <string name="repo_connected_fmt">متصل: %1$s</string>
+    <string name="content_desc_settings">إعدادات GitHub</string>
+    <string name="content_desc_app_icon">شعار Zip2APK Builder</string>
+    <string name="content_desc_zip_icon">أيقونة ملف ZIP</string>
+    <string name="content_desc_copy_logs">نسخ السجلات</string>
+    <string name="content_desc_clear_logs">مسح السجلات</string>
+    <string name="content_desc_step_icon">حالة الخطوة</string>
+    <string name="content_desc_install_icon">جاهز للتثبيت</string>
+
+    <!-- Hero Card -->
+    <string name="hero_title">حوّل مشروعك إلى تطبيق APK</string>
+    <string name="hero_desc">اختر ملف ZIP لمشروع Android Gradle أو تطبيق ويب HTML/CSS/JS، وسيتولى GitHub Actions البناء تلقائياً.</string>
+    <string name="btn_pick_zip">اختيار ملف ZIP</string>
+    <string name="btn_change_zip">تغيير ملف ZIP</string>
+    <string name="btn_start_build">بدء البناء السحابي</string>
+    <string name="btn_cancel_build">إلغاء البناء</string>
+    <string name="btn_open_github">عرض على GitHub</string>
+
+    <!-- Project Detection Badges -->
+    <string name="type_android_project">مشروع Android Gradle</string>
+    <string name="type_web_project">تطبيق ويب HTML/CSS/JS</string>
+    <string name="type_unknown">غير مدعوم</string>
+    <string name="file_summary_fmt">%1$d ملف • %2$s</string>
+    <string name="workflow_auto_inject">سيتم حقن ملف بناء GitHub Actions تلقائياً</string>
+    <string name="workflow_existing">تم العثور على ملف Workflow جاهز</string>
+    <string name="web_wrap_notice">سيتم تغليف ملفات الويب داخل قالب WebView جاهز للبناء</string>
+
+    <!-- Web App Config -->
+    <string name="web_config_title">إعدادات تطبيق الويب</string>
+    <string name="web_config_subtitle">تُستخدم لتغليف ملفات HTML/CSS/JS داخل تطبيق أندرويد</string>
+    <string name="label_app_name">اسم التطبيق</string>
+    <string name="hint_app_name">مثال: تطبيقي الرائع</string>
+    <string name="label_package_name">اسم الحزمة (Package Name)</string>
+    <string name="hint_package_name">com.example.webapp</string>
+    <string name="error_invalid_package">صيغة اسم الحزمة غير صالحة (مثال: com.example.app)</string>
+    <string name="error_empty_app_name">يرجى إدخال اسم التطبيق</string>
+
+    <!-- 5-Step Tracker -->
+    <string name="pipeline_title">مراحل البناء السحابي</string>
+    <string name="step_1_title">فحص وفك الضغط</string>
+    <string name="step_2_title">رفع الملفات</string>
+    <string name="step_3_title">البناء السحابي</string>
+    <string name="step_4_title">تحميل APK</string>
+    <string name="step_5_title">جاهز للتثبيت</string>
+
+    <string name="step_pending">في الانتظار</string>
+    <string name="step_1_idle">لم يتم اختيار ملف بعد</string>
+    <string name="step_1_running">جاري قراءة الأرشيف وتحديد نوع المشروع…</string>
+    <string name="step_2_running">جاري رفع الملفات إلى مستودع GitHub…</string>
+    <string name="step_2_progress_fmt">تم رفع %1$d من %2$d ملف</string>
+    <string name="step_3_running">بانتظار GitHub Actions (تحديث كل 5 ثوانٍ)…</string>
+    <string name="step_3_status_fmt">الحالة: %1$s • %2$d ثانية</string>
+    <string name="step_4_running">جاري تحميل حزمة Artifact واستخراج APK…</string>
+    <string name="step_5_done_fmt">تم الحفظ في Downloads/Zip2APK/%1$s</string>
+    <string name="status_queued">في قائمة الانتظار</string>
+    <string name="status_in_progress">قيد البناء</string>
+    <string name="status_completed">مكتمل</string>
+    <string name="status_failed">فشل البناء</string>
+
+    <!-- Install Card -->
+    <string name="install_card_title">تطبيقك جاهز للتثبيت!</string>
+    <string name="install_card_subtitle_fmt">%1$s • %2$s</string>
+    <string name="install_path_fmt">Downloads/Zip2APK/%1$s</string>
+    <string name="btn_install_apk">تثبيت التطبيق</string>
+    <string name="permission_install_title">السماح بتثبيت التطبيقات</string>
+    <string name="permission_install_message">يتطلب Android تفعيل خيار \"تثبيت التطبيقات غير المعروفة\" لهذا التطبيق حتى يتمكن من تثبيت ملف APK المُنشأ.</string>
+    <string name="btn_open_settings">فتح الإعدادات</string>
+
+    <!-- Logs Console -->
+    <string name="logs_title">سجل البناء والأخطاء</string>
+    <string name="logs_empty">ستظهر تفاصيل الفحص والرفع وأخطاء البناء السحابي هنا.</string>
+    <string name="logs_copied">تم نسخ السجل إلى الحافظة</string>
+    <string name="logs_cleared">تم مسح السجل</string>
+
+    <!-- Settings Dialog -->
+    <string name="settings_title">إعدادات GitHub السحابية</string>
+    <string name="settings_desc">يتم حفظ الرمز محلياً فقط داخل الجهاز ولا يُضمّن في النسخ الاحتياطي.</string>
+    <string name="label_github_pat">رمز الوصول الشخصي (PAT)</string>
+    <string name="hint_github_pat">ghp_… أو github_pat_…</string>
+    <string name="label_github_username">اسم مستخدم GitHub</string>
+    <string name="hint_github_username">octocat</string>
+    <string name="label_github_repo">اسم مستودع البناء</string>
+    <string name="hint_github_repo">zip2apk-builds</string>
+    <string name="settings_scope_hint">الصلاحيات المطلوبة للرمز: repo و workflow. تأكد من تفعيل GitHub Actions في المستودع.</string>
+    <string name="btn_test_connection">اختبار الاتصال</string>
+    <string name="btn_save">حفظ الإعدادات</string>
+    <string name="btn_cancel">إلغاء</string>
+    <string name="settings_saved">تم حفظ إعدادات GitHub</string>
+    <string name="settings_incomplete">يرجى إكمال بيانات GitHub (الرمز، المستخدم، المستودع) أولاً</string>
+    <string name="connection_testing">جاري اختبار الاتصال بالمستودع…</string>
+    <string name="connection_ok_fmt">تم الاتصال بنجاح بالمستودع %1$s (%2$s)</string>
+    <string name="connection_failed_fmt">فشل الاتصال: %1$s</string>
+
+    <!-- Messages & Errors -->
+    <string name="msg_zip_not_selected">يرجى اختيار ملف ZIP أولاً</string>
+    <string name="msg_build_cancelled">تم إلغاء عملية البناء</string>
+    <string name="msg_no_network">لا يوجد اتصال بالإنترنت</string>
+    <string name="msg_apk_missing">لم يتم العثور على ملف APK داخل الحزمة</string>
+    <string name="msg_no_browser">تعذر فتح الرابط في المتصفح</string>
+    <string name="msg_install_failed">تعذر تشغيل مُثبّت الحزم</string>
+</resources>

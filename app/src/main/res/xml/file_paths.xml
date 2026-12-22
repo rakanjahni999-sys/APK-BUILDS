@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <external-path
+        name="downloads_zip2apk"
+        path="Download/Zip2APK/" />
+    <external-files-path
+        name="app_downloads"
+        path="Download/" />
+    <external-files-path
+        name="app_zip2apk"
+        path="Zip2APK/" />
+    <files-path
+        name="internal_apks"
+        path="apks/" />
+    <cache-path
+        name="cache_apks"
+        path="apks/" />
+</paths>
