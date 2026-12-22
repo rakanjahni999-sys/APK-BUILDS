@@ -1,0 +1,2 @@
+-keep class com.pslive.tv.** { *; }
+-dontwarn com.google.zxing.**
