@@ -1,0 +1,8 @@
+{
+  "name": "Remix Game Screen Live Translator",
+  "description": "Real-time mobile OCR and translation app streaming PlayStation subtitles directly to Android TV over Wi-Fi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

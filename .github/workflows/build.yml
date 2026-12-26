@@ -1,0 +1,136 @@
+name: Build Phone and TV APKs
+
+on:
+  push:
+    branches: [ main, master, 'zip2apk/**' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Persistent Debug Keystore
+        run: |
+          mkdir -p "$HOME/.android"
+          if git fetch --depth=1 origin +refs/heads/zip2apk-keystore:refs/remotes/origin/zip2apk-keystore 2>/dev/null && git show origin/zip2apk-keystore:debug.keystore > "$HOME/.android/debug.keystore.tmp" 2>/dev/null && [ -s "$HOME/.android/debug.keystore.tmp" ]; then
+            mv "$HOME/.android/debug.keystore.tmp" "$HOME/.android/debug.keystore"
+            echo "Restored persistent debug keystore"
+          else
+            rm -f "$HOME/.android/debug.keystore.tmp"
+            if [ ! -s "$HOME/.android/debug.keystore" ]; then
+              keytool -genkeypair -v -keystore "$HOME/.android/debug.keystore" -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Zip2APK Debug,O=Android,C=US"
+            fi
+            if [ -s "$HOME/.android/debug.keystore" ]; then
+              TMP_KS_DIR="$(mktemp -d)"
+              ORIGIN_URL="$(git remote get-url origin 2>/dev/null || true)"
+              EXTRA_HEADER="$(git config --get http.https://github.com/.extraheader 2>/dev/null || true)"
+              (
+                cd "$TMP_KS_DIR" && \
+                git init && \
+                git checkout --orphan zip2apk-keystore && \
+                git config user.name "zip2apk-bot" && \
+                git config user.email "zip2apk-bot@users.noreply.github.com" && \
+                cp "$HOME/.android/debug.keystore" debug.keystore && \
+                git add debug.keystore && \
+                git commit -m "Store persistent debug keystore" && \
+                git remote add origin "$ORIGIN_URL" && \
+                if [ -n "$EXTRA_HEADER" ]; then git config http.https://github.com/.extraheader "$EXTRA_HEADER"; fi && \
+                git push origin zip2apk-keystore
+              ) || echo "Warning: could not persist keystore branch"
+              rm -rf "$TMP_KS_DIR"
+            fi
+          fi
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.3.1"
+          cache-read-only: false
+          cache-disabled: false
+          add-job-summary: never
+          dependency-graph: disabled
+
+      - name: Build Debug APKs
+        env:
+          GRADLE_OPTS: "-Xmx4g -XX:+UseParallelGC -XX:MaxMetaspaceSize=1g"
+        run: gradle :phone:assembleDebug :tv:assembleDebug --stacktrace --no-daemon --parallel --build-cache --configure-on-demand -Dorg.gradle.caching=true -Dorg.gradle.parallel=true -Dkotlin.caching.enabled=true -x lint -x lintVitalRelease -x test -x testDebugUnitTest
+
+      - name: List generated APKs
+        run: |
+          ls -lh phone/build/outputs/apk/debug/
+          ls -lh tv/build/outputs/apk/debug/
+
+      - name: Collect Built APKs
+        run: |
+          rm -rf zip2apk-artifacts
+          mkdir -p zip2apk-artifacts
+          FOUND=0
+          while IFS= read -r -d '' apk; do
+            base="$(basename "$apk")"
+            dest="zip2apk-artifacts/$base"
+            if [ -e "$dest" ]; then
+              n=2
+              stem="${base%.apk}"
+              while [ -e "zip2apk-artifacts/${stem}_${n}.apk" ]; do n=$((n + 1)); done
+              dest="zip2apk-artifacts/${stem}_${n}.apk"
+            fi
+            cp "$apk" "$dest"
+            echo "Collected: $apk -> $dest"
+            FOUND=$((FOUND + 1))
+          done < <(find . -path "*/build/outputs/apk/*" -name "*.apk" -type f -size +0c ! -path "./zip2apk-artifacts/*" ! -path "./.git/*" -print0 2>/dev/null)
+          if [ "$FOUND" -eq 0 ]; then
+            echo "No APKs in build/outputs/apk, checking build/intermediates/apk/debug..."
+            while IFS= read -r -d '' apk; do
+              base="$(basename "$apk")"
+              dest="zip2apk-artifacts/$base"
+              if [ -e "$dest" ]; then
+                n=2
+                stem="${base%.apk}"
+                while [ -e "zip2apk-artifacts/${stem}_${n}.apk" ]; do n=$((n + 1)); done
+                dest="zip2apk-artifacts/${stem}_${n}.apk"
+              fi
+              cp "$apk" "$dest"
+              echo "Collected fallback APK: $apk -> $dest"
+              FOUND=$((FOUND + 1))
+            done < <(find . -path "*/build/intermediates/apk/debug/*" -name "*.apk" -type f -size +0c ! -path "./zip2apk-artifacts/*" ! -path "./.git/*" -print0 2>/dev/null)
+          fi
+          if [ "$FOUND" -eq 0 ]; then
+            echo "ERROR: No files were found for APK upload after build."
+            echo "Directory listing under build outputs/intermediates:"
+            find . -maxdepth 6 -path "*/build/*" \( -name "*.apk" -o -type d -name "apk" -o -type d -name "outputs" \) 2>/dev/null || true
+            ls -la
+            exit 1
+          fi
+          ls -lh zip2apk-artifacts/*.apk
+
+      - name: Upload Phone APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: phone-app-debug
+          path: "zip2apk-artifacts/*.apk"
+          if-no-files-found: error
+          compression-level: 0
+
+      - name: Upload TV APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: tv-app-debug
+          path: "zip2apk-artifacts/*.apk"
+          if-no-files-found: error
+          compression-level: 0
