@@ -1,0 +1,3 @@
+-keep class com.pslive.phone.** { *; }
+-dontwarn com.google.mlkit.**
+-dontwarn com.google.zxing.**

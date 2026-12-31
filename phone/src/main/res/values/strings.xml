@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">مترجم PS Live</string>
+    <string name="accessibility_service_description">يضغط تلقائياً على زر العب داخل Momiji أو Asobi عند بدء الترجمة فقط، ولا يجمع أو يرسل أي بيانات.</string>
+</resources>
